@@ -1,0 +1,98 @@
+[
+  {
+    "id": 1,
+    "title": "Luna Silk Resort Shirt",
+    "price": 68,
+    "description": "A relaxed premium shirt crafted for warm weather styling with a soft drape, polished buttons, and an easy luxe finish.",
+    "category": "women's clothing",
+    "image": "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=80",
+    "rating": {
+      "rate": 4.7,
+      "count": 152
+    }
+  },
+  {
+    "id": 2,
+    "title": "Harbor Tailored Overshirt",
+    "price": 92,
+    "description": "A structured overshirt with a refined silhouette, perfect for layering over essential tees or fine knitwear.",
+    "category": "men's clothing",
+    "image": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80",
+    "rating": {
+      "rate": 4.5,
+      "count": 118
+    }
+  },
+  {
+    "id": 3,
+    "title": "Vertex Noise-Cancel Headphones",
+    "price": 179,
+    "description": "Immersive sound, lightweight comfort, and a clean minimalist shell designed for focused listening all day.",
+    "category": "electronics",
+    "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80",
+    "rating": {
+      "rate": 4.8,
+      "count": 209
+    }
+  },
+  {
+    "id": 4,
+    "title": "Aurora Gold Layer Necklace",
+    "price": 54,
+    "description": "A delicate layered necklace with a warm golden tone that adds an elevated finish to everyday outfits.",
+    "category": "jewelery",
+    "image": "https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=900&q=80",
+    "rating": {
+      "rate": 4.4,
+      "count": 96
+    }
+  },
+  {
+    "id": 5,
+    "title": "Solstice Linen Blend Dress",
+    "price": 84,
+    "description": "A breathable midi dress with a fluid shape and clean lines, made to feel effortless from day to evening.",
+    "category": "women's clothing",
+    "image": "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=900&q=80",
+    "rating": {
+      "rate": 4.6,
+      "count": 131
+    }
+  },
+  {
+    "id": 6,
+    "title": "Monarch Leather Weekender",
+    "price": 220,
+    "description": "A roomy travel bag with polished hardware, durable leather texture, and a timeless silhouette for short escapes.",
+    "category": "men's clothing",
+    "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80",
+    "rating": {
+      "rate": 4.9,
+      "count": 87
+    }
+  },
+  {
+    "id": 7,
+    "title": "Atlas Smartwatch Series S",
+    "price": 249,
+    "description": "A premium smartwatch with health tracking, bright display clarity, and a clean interface for everyday use.",
+    "category": "electronics",
+    "image": "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=900&q=80",
+    "rating": {
+      "rate": 4.3,
+      "count": 174
+    }
+  },
+  {
+    "id": 8,
+    "title": "Celeste Pearl Drop Earrings",
+    "price": 39,
+    "description": "Elegant drop earrings with a softly luminous pearl finish for subtle statement styling.",
+    "category": "jewelery",
+    "image": "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=900&q=80",
+    "rating": {
+      "rate": 4.2,
+      "count": 68
+    }
+  }
+]
