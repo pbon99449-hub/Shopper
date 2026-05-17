@@ -4,6 +4,7 @@ import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
 import Toast from "./components/common/Toast";
 import StartupLoader from "./components/common/StartupLoader";
+import WhatsAppChatWidget from "./components/common/WhatsAppChatWidget";
 import RequireAuth from "./components/common/RequireAuth";
 import Home from "./pages/Home";
 import Shop from "./pages/Shop";
@@ -47,6 +48,7 @@ function AppLayout() {
         <Outlet />
       </main>
       <Footer />
+      <WhatsAppChatWidget />
     </div>
   );
 }

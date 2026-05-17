@@ -10,6 +10,7 @@ import {
 import { useToast } from "../context/ToastContext";
 import { useLanguage } from "../context/LanguageContext";
 import { contactMethods, contactSupportTopics } from "../data/siteContent";
+import { submitContactForm } from "../services/orderApi";
 
 const iconMap = {
   mail: MailIcon,
@@ -42,12 +43,6 @@ const initialFormState = {
   message: "",
   consent: false,
 };
-
-function pause(ms) {
-  return new Promise((resolve) => {
-    window.setTimeout(resolve, ms);
-  });
-}
 
 function getTopicLabel(topicValue) {
   return inquiryOptions.find((option) => option.value === topicValue)?.label || "General Question";
@@ -121,6 +116,7 @@ export default function Contact() {
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [lastSubmission, setLastSubmission] = useState(null);
+  const [submitError, setSubmitError] = useState("");
 
   const handleChange = (event) => {
     const { name, type, checked, value } = event.target;
@@ -153,23 +149,43 @@ export default function Contact() {
       return;
     }
 
+    setSubmitError("");
     setIsSubmitting(true);
-    await pause(700);
 
     const fullName = `${formData.firstName.trim()} ${formData.lastName.trim()}`.trim();
     const topicLabel = getTopicLabel(formData.topic);
-    const requestReference = `SP-${Date.now().toString().slice(-6)}`;
 
-    setLastSubmission({
-      fullName,
-      topicLabel,
-      requestReference,
-      preferredContact: formData.preferredContact,
-    });
-    setFormData(initialFormState);
-    setErrors({});
-    setIsSubmitting(false);
-    showToast(`Thanks ${fullName}, your message has been sent.`, "success");
+    try {
+      const response = await submitContactForm({
+        fullName,
+        firstName: formData.firstName.trim(),
+        lastName: formData.lastName.trim(),
+        email: formData.email.trim().toLowerCase(),
+        phone: formData.phone.trim(),
+        topic: formData.topic,
+        topicLabel,
+        preferredContact: formData.preferredContact,
+        orderNumber: formData.orderNumber.trim(),
+        subject: formData.subject.trim(),
+        message: formData.message.trim(),
+      });
+
+      setLastSubmission({
+        fullName,
+        topicLabel,
+        requestReference: response?.requestReference || `SP-${Date.now().toString().slice(-6)}`,
+        preferredContact: formData.preferredContact,
+      });
+      setFormData(initialFormState);
+      setErrors({});
+      showToast(`Thanks ${fullName}, your message has been sent.`, "success");
+    } catch (error) {
+      const message = error.message || "Could not send your message right now.";
+      setSubmitError(message);
+      showToast(message, "error");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const getFieldClassName = (fieldName) =>
@@ -301,6 +317,12 @@ export default function Contact() {
                 Add your details below and the team can respond with the right context from the
                 first reply.
               </p>
+
+              {submitError ? (
+                <div className="mt-6 rounded-[24px] border border-red-200 bg-red-50 px-5 py-4 text-sm text-red-700">
+                  {submitError}
+                </div>
+              ) : null}
 
               {lastSubmission ? (
                 <div className="mt-6 rounded-[24px] border border-emerald-200 bg-emerald-50 px-5 py-4 text-sm text-emerald-800">

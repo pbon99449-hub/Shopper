@@ -3,13 +3,13 @@ import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { useCart } from "../context/CartContext";
 import { useLanguage } from "../context/LanguageContext";
+import { confirmOrder } from "../services/orderApi";
 import { formatCurrency } from "../utils/formatCurrency";
 
 const paymentMethods = [
-  { value: "card", label: "Card" },
-  { value: "paypal", label: "PayPal" },
   { value: "cod", label: "Cash on Delivery" },
 ];
+
 
 function createInitialBillingDetails(currentUser) {
   return {
@@ -30,9 +30,14 @@ export default function Checkout() {
   const [billingDetails, setBillingDetails] = useState(() =>
     createInitialBillingDetails(currentUser),
   );
-  const [paymentMethod, setPaymentMethod] = useState("card");
+  const [paymentMethod, setPaymentMethod] = useState("cod");
+
   const [orderPlaced, setOrderPlaced] = useState(false);
   const [orderTotal, setOrderTotal] = useState(0);
+  const [orderId, setOrderId] = useState("");
+  const [orderEmail, setOrderEmail] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [orderError, setOrderError] = useState("");
 
   useEffect(() => {
     setBillingDetails(createInitialBillingDetails(currentUser));
@@ -43,17 +48,47 @@ export default function Checkout() {
     setBillingDetails((currentDetails) => ({ ...currentDetails, [name]: value }));
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
 
     if (!cartItems.length) {
       return;
     }
 
-    setOrderTotal(total);
-    setOrderPlaced(true);
-    clearCart();
-    setBillingDetails(createInitialBillingDetails(currentUser));
+    setOrderError("");
+    setIsSubmitting(true);
+
+    const orderPayload = {
+      customer: billingDetails,
+      paymentMethod,
+      items: cartItems.map((item) => ({
+        id: item.id,
+        title: item.title,
+        image: item.image,
+        price: item.price,
+        quantity: item.quantity,
+      })),
+      totals: {
+        subtotal,
+        shipping,
+        tax,
+        total,
+      },
+    };
+
+    try {
+      const response = await confirmOrder(orderPayload);
+      setOrderId(response?.orderId || "");
+      setOrderEmail(billingDetails.email);
+      setOrderTotal(total);
+      setOrderPlaced(true);
+      clearCart();
+      setBillingDetails(createInitialBillingDetails(currentUser));
+    } catch (error) {
+      setOrderError(error.message || "Order could not be confirmed. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   if (orderPlaced) {
@@ -67,6 +102,14 @@ export default function Checkout() {
           <p className="mt-4 text-sm leading-7 text-stone-500">
             Your order was placed successfully with the selected payment option.
           </p>
+          {orderId ? (
+            <p className="mt-3 text-sm font-semibold text-stone-600">Order ID: {orderId}</p>
+          ) : null}
+          {orderEmail ? (
+            <p className="mt-2 text-sm text-stone-500">
+              A confirmation email has been sent to {orderEmail}.
+            </p>
+          ) : null}
           <p className="mt-6 text-2xl font-bold text-ink">{formatCurrency(orderTotal)}</p>
           <Link to="/shop" className="pill-button mt-8 bg-ink text-pearl hover:bg-bronze">
             {t("continueShopping", "Continue Shopping")}
@@ -226,12 +269,18 @@ export default function Checkout() {
               </div>
             </div>
 
+            {orderError ? (
+              <div className="mt-5 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                {orderError}
+              </div>
+            ) : null}
+
             <button
               type="submit"
-              disabled={!cartItems.length}
+              disabled={!cartItems.length || isSubmitting}
               className="pill-button mt-8 w-full bg-ink text-pearl hover:bg-bronze disabled:cursor-not-allowed disabled:bg-stone-300"
             >
-              {t("placeOrder", "Place Order")}
+              {isSubmitting ? "Processing order..." : t("placeOrder", "Place Order")}
             </button>
           </form>
 
